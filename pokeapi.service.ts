@@ -9,6 +9,7 @@ export class PokeapiService {
   constructor(private http: HttpClient) {}
 
   obtenerPokemonPorNombre(nombre: string): Observable<any> {
-    return this.http.get(https://pokeapi.co/api/v2/pokemon/${nombre});
+    return this.http.get('https://pokeapi.co/api/v2/pokemon/${nombre}');
   }
+
 }
