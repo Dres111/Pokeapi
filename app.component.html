@@ -1,0 +1,33 @@
+<header>
+  <h1>PokeAPI</h1>
+</header>
+
+<div class="container">
+  <input [(ngModel)]="nombrePokemon" placeholder="Nombre del Pokémon" />
+  <button (click)="buscarPokemon()">Buscar</button>
+</div>
+
+<div *ngIf="error" style="color: red;">{{ error }}</div>
+
+<div *ngIf="pokemonInfo">
+  <h2>{{ pokemonInfo.name | titlecase }}</h2>
+  <img [src]="pokemonInfo.sprites.front_default" alt="{{ pokemonInfo.name }}" />
+
+  <p><strong>ID:</strong> {{ pokemonInfo.id }}</p>
+  <p><strong>Altura:</strong> {{ pokemonInfo.height }}</p>
+  <p><strong>Peso:</strong> {{ pokemonInfo.weight }}</p>
+
+  <p><strong>Tipos:</strong>
+    <span *ngFor="let tipo of pokemonInfo.types">
+      {{ tipo.type.name }}{{ tipo !== pokemonInfo.types[pokemonInfo.types.length - 1] ? ', ' : '' }}
+    </span>
+  </p>
+
+  <p><strong>Habilidades:</strong>
+    <span *ngFor="let habilidad of pokemonInfo.abilities">
+      {{ habilidad.ability.name }}{{ habilidad !== pokemonInfo.abilities[pokemonInfo.abilities.length - 1] ? ', ' : '' }}
+    </span>
+  </p>
+</div>
+
+<footer>@Copywrite</footer>
